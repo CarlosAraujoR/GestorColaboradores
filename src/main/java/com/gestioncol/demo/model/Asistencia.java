@@ -17,15 +17,17 @@ public class Asistencia {
     private LocalDate fecha;
 
 
-    @Column(name = "start_time")
+    @Column(name = "start_time", nullable = false)
     private LocalDateTime horaIngreso;
 
-    @Column(name = "exit_time", nullable = true)
+    @Column(name = "exit_time", nullable = false)
     private LocalDateTime horaSalida;
 
+    /* A revisar
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "colaborador_id", nullable = false)
-    private Colaborador colaborador;
+    private ColaboradorPuesto colaboradorPuesto;
 
+     */
 
 }

@@ -69,11 +69,15 @@ public class Colaborador {
     @Column(name = "url_foto", length = 500)
     private String urlFoto;
 
+    /*A revisar
     @OneToMany(mappedBy = "colaborador", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Asistencia> asistencias = new ArrayList<>();
 
-    @OneToMany(mappedBy = "colaborador", cascade = CascadeType.ALL)
-    private List<HistorialCargo> historialCargos = new ArrayList<>();
+     */
+
+    //@OneToMany(mappedBy = "")
+/*
+
 
     @OneToMany(mappedBy = "colaborador", cascade = CascadeType.ALL)
     private List<SolicitudAusencia> solicitudes = new ArrayList<>();
@@ -85,5 +89,7 @@ public class Colaborador {
             inverseJoinColumns = @JoinColumn(name = "rol_id")
     )
     private Set<Rol> roles = new HashSet<>();
+
+ */
 
 }

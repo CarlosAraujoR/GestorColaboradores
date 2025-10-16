@@ -1,21 +1,18 @@
 package com.gestioncol.demo.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table (name = "t_puesto")
 public class Puesto {
-    /*
-    id
-    nombre
-    descripcion
-    //dato derivado status relacion entre fechas
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-     _____Bonificacion_____
-     id
-     nombre
-     descripcion
-     currency nullable true currency
-     ______________________
+    @Column(name = "charge_name")
+    private String nombreDelCargo;
 
-     */
-
-
+    @Column(name = "description", length = 200)
+    private String descripcion;
 
 }
