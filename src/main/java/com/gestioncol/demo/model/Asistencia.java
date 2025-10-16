@@ -1,9 +1,19 @@
 package com.gestioncol.demo.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+
 
 @Entity
 @Table(name = "t_asistencia")
@@ -23,11 +33,8 @@ public class Asistencia {
     @Column(name = "exit_time", nullable = false)
     private LocalDateTime horaSalida;
 
-    /* A revisar
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "colaborador_id", nullable = false)
-    private ColaboradorPuesto colaboradorPuesto;
-
-     */
+    @JoinColumn(name = "colaborador_id")
+    private Colaborador colaborador;
 
 }
