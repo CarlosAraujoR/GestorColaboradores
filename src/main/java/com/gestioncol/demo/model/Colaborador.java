@@ -56,7 +56,6 @@ public class Colaborador {
     @Column(name = "cellphone", nullable = true, length = 9)
     private String telefono;
 
-
     @Column(name = "status")
     //@Enumerated(Enum)
     private String estado;
