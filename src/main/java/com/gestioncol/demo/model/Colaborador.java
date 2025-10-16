@@ -19,7 +19,7 @@ import java.util.List;
 @Setter
 
 @Entity
-@Table(name = "t_colaboradores")
+@Table(name = "t_colaborador")
 public class Colaborador {
 
     @Id
@@ -56,11 +56,6 @@ public class Colaborador {
     @Column(name = "cellphone", nullable = true, length = 9)
     private String telefono;
 
-    @Column(name = "initial_date")
-    private LocalDate fechaIngreso;
-
-    @Column(name = "end_date", nullable = true)
-    private LocalDate fechaCese;
 
     @Column(name = "status")
     //@Enumerated(Enum)
@@ -69,27 +64,9 @@ public class Colaborador {
     @Column(name = "url_foto", length = 500)
     private String urlFoto;
 
-    /*A revisar
-    @OneToMany(mappedBy = "colaborador", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Asistencia> asistencias = new ArrayList<>();
-
-     */
-
-    //@OneToMany(mappedBy = "")
-/*
+    @OneToMany (mappedBy = "colaborador", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<ColaboradorPuesto> colaboradorPuesto;
 
 
-    @OneToMany(mappedBy = "colaborador", cascade = CascadeType.ALL)
-    private List<SolicitudAusencia> solicitudes = new ArrayList<>();
-
-    @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(
-            name = "colaboradores_roles",
-            joinColumns = @JoinColumn(name = "colaborador_id"),
-            inverseJoinColumns = @JoinColumn(name = "rol_id")
-    )
-    private Set<Rol> roles = new HashSet<>();
-
- */
 
 }

@@ -1,7 +1,15 @@
 package com.gestioncol.demo.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "t_bonificacion")
 public class Bonificacion {
@@ -18,4 +26,8 @@ public class Bonificacion {
 
     @Column(name = "monto", nullable = true)
     private Double monto;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "colaborador_id")
+    private Colaborador colaborador;
 }
