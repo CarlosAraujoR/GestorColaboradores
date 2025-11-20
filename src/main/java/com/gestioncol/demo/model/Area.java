@@ -19,10 +19,15 @@ public class Area {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="title", length = 80)
-    private String title;
+    @Column(name = "nombre", nullable = false, length = 100)
+    private String nombre; // Desarrollo, RRHH, Finanzas, Operaciones, etc.
 
-    @Column(name = "sede")
-    private String sede;
-    
+    @Column(name = "descripcion", length = 255)
+    private String descripcion; // Ej: "Desarrollo de software y tecnología"
+
+    @Column(name = "icono", length = 50)
+    private String icono; // Nombre del icono para el frontend
+
+    @Column(name = "color", length = 20)
+    private String color; // Color hexadecimal para representación visual
 }
