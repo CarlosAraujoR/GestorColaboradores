@@ -1,5 +1,6 @@
 package com.gestioncol.demo.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -35,5 +36,6 @@ public class Sede {
 
     // Relación con colaboradores de esta sede
     @OneToMany(mappedBy = "sede", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonIgnoreProperties({ "sede", "puestos", "asistencias", "hibernateLazyInitializer", "handler" })
     private List<Colaborador> colaboradores;
 }

@@ -51,11 +51,8 @@ public class DashboardController {
     public ResponseEntity<Map<String, Long>> distribucionPorArea() {
         Map<String, Long> distribucion = new HashMap<>();
 
-        // Aquí puedes agregar una consulta personalizada para contar colaboradores por
-        // área
-        // Por ahora retorna las áreas
         areaRepository.findAll().forEach(area -> {
-            distribucion.put(area.getNombre(), 0L); // Placeholder, después agregamos query
+            distribucion.put(area.getNombre(), 0L);
         });
 
         return ResponseEntity.ok(distribucion);
@@ -65,11 +62,9 @@ public class DashboardController {
     public ResponseEntity<Map<String, Object>> distribucionPorSede() {
         Map<String, Object> distribucion = new HashMap<>();
 
-        // Aquí puedes agregar una consulta personalizada para contar colaboradores por
-        // sede
         sedeRepository.findAll().forEach(sede -> {
             Map<String, Object> infoSede = new HashMap<>();
-            infoSede.put("total", 0); // Placeholder
+            infoSede.put("total", 0);
             infoSede.put("ciudad", sede.getCiudad());
             distribucion.put(sede.getNombreSede(), infoSede);
         });

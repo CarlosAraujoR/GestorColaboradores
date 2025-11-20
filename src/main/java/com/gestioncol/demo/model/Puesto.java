@@ -1,5 +1,6 @@
 package com.gestioncol.demo.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -29,9 +30,11 @@ public class Puesto {
     // Relación con el área a la que pertenece
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "area_id")
+    @JsonIgnoreProperties({ "puestos", "colaboradores", "hibernateLazyInitializer", "handler" })
     private Area area;
 
     // Historial de colaboradores que han ocupado este puesto
     @OneToMany(mappedBy = "puesto", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonIgnoreProperties({ "puesto", "colaborador", "hibernateLazyInitializer", "handler" })
     private List<ColaboradorPuesto> historialColaboradores;
 }
