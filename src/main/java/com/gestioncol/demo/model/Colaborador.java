@@ -26,46 +26,42 @@ public class Colaborador {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "nombre", nullable = false, length = 100)
+    private String nombre;
+
+    @Column(name = "apellido", nullable = false, length = 100)
+    private String apellido;
+
     @Column(name = "dni", unique = true, nullable = false, length = 8)
     private String dni;
 
-    @Column(name = "first_name", nullable = false, length = 100)
-    private String primerNombre;
-
-    @Column(name = "sur_name", nullable = true, length = 100)
-    private String Segundonombre;
-
-    @Column(name = "last_name", nullable = false, length = 100)
-    private String apellido;
-
-    @Column(name = "second_last_name", nullable = true, length = 100)
-    private String secondLastName;
-
-    @Column(name = "born_date")
-    private LocalDate fechaNacimiento;
-
-    @Column(name = "personal_email", nullable = false, length = 50)
-    private String emailPersonal;
-
-    @Column(name = "profesional_email", nullable = false, length = 50)
-    private String emailCorporativo;
-
-    @Column(name = "adress", nullable = false, length = 100)
-    private String direccion;
-
-    @Column(name = "cellphone", nullable = true, length = 9)
+    @Column(name = "telefono", nullable = false, length = 15)
     private String telefono;
 
-    @Column(name = "status")
-    //@Enumerated(Enum)
-    private String estado;
+    @Column(name = "email", nullable = false, length = 100)
+    private String email;
+
+    @Column(name = "fecha_ingreso", nullable = false)
+    private LocalDate fechaIngreso;
+
+    @Column(name = "estado", nullable = false, length = 20)
+    private String estado; // "Activo", "Inactivo"
 
     @Column(name = "url_foto", length = 500)
     private String urlFoto;
 
-    @OneToMany (mappedBy = "colaborador", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<ColaboradorPuesto> colaboradorPuesto;
+    // Relación con Puesto actual
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "puesto_id")
+    private Puesto puesto;
 
+    // Relación con Sede actual
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sede_id")
+    private Sede sede;
 
+    // Historial de puestos del colaborador
+    @OneToMany(mappedBy = "colaborador", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<ColaboradorPuesto> historialPuestos;
 
 }

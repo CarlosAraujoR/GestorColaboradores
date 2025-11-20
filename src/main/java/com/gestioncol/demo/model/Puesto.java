@@ -14,18 +14,24 @@ import java.util.List;
 @AllArgsConstructor
 
 @Entity
-@Table (name = "t_puesto")
+@Table(name = "t_puesto")
 public class Puesto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "charge_name")
-    private String nombreDelCargo;
+    @Column(name = "nombre", nullable = false, length = 100)
+    private String nombre; // Ej: Desarrollador Senior, Desarrollador Junior
 
-    @Column(name = "description", length = 200)
+    @Column(name = "descripcion", length = 255)
     private String descripcion;
 
-    @OneToMany (mappedBy = "puesto", targetEntity = ColaboradorPuesto.class,fetch = FetchType.LAZY)
-    private List<ColaboradorPuesto> colaboradorPuesto;
+    // Relación con el área a la que pertenece
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "area_id")
+    private Area area;
+
+    // Historial de colaboradores que han ocupado este puesto
+    @OneToMany(mappedBy = "puesto", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<ColaboradorPuesto> historialColaboradores;
 }

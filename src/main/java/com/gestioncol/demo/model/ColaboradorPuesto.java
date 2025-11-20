@@ -21,26 +21,37 @@ public class ColaboradorPuesto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "initial_date")
-    private LocalDate fechaIngreso;
+    @Column(name = "fecha_inicio", nullable = false)
+    private LocalDate fechaInicio;
 
-    @Column(name = "end_date", nullable = true)
-    private LocalDate fechaCese;
+    @Column(name = "fecha_fin")
+    private LocalDate fechaFin;
 
-    @Column(name = "sueldo_inicial", nullable = false)
-    private Double sueldoBase;
+    @Column(name = "salario", nullable = false)
+    private Double salario;
 
+    @Column(name = "responsabilidades", length = 500)
+    private String responsabilidades;
+
+    @Column(name = "estado_puesto", length = 20)
+    private String estadoPuesto; // "Activo", "Cesado"
+
+    // Relación con Colaborador
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "colaborador_id") //colaborador_id es fk
+    @JoinColumn(name = "colaborador_id")
     private Colaborador colaborador;
 
-    @ManyToOne
+    // Relación con Puesto
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "puesto_id")
     private Puesto puesto;
 
+    // Relación con Área
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "area_id")
     private Area area;
 
+    // Relación con Modalidad
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "modalidad_id")
     private Modalidad modalidad;
