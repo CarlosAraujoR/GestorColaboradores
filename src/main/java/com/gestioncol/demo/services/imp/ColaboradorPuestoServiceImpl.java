@@ -17,12 +17,12 @@ public class ColaboradorPuestoServiceImpl implements ColaboradorPuestoService {
 
     @Override
     public List<ColaboradorPuesto> listarTodos() {
-        return colaboradorPuestoRepository.findAll();
+        return colaboradorPuestoRepository.findAllByOrderByFechaInicioDescIdDesc();
     }
 
     @Override
     public List<ColaboradorPuesto> listarTodosOrdenados() {
-        return colaboradorPuestoRepository.findAllByOrderByFechaInicioDesc();
+        return colaboradorPuestoRepository.findAllByOrderByFechaInicioDescIdDesc();
     }
 
     @Override
@@ -32,17 +32,17 @@ public class ColaboradorPuestoServiceImpl implements ColaboradorPuestoService {
 
     @Override
     public List<ColaboradorPuesto> obtenerPorColaboradorId(Long colaboradorId) {
-        return colaboradorPuestoRepository.findByColaboradorId(colaboradorId);
+        return colaboradorPuestoRepository.findByColaboradorIdOrderByFechaInicioDescIdDesc(colaboradorId);
     }
 
     @Override
     public List<ColaboradorPuesto> obtenerPorColaboradorIdOrdenado(Long colaboradorId) {
-        return colaboradorPuestoRepository.findByColaboradorIdOrderByFechaInicioDesc(colaboradorId);
+        return colaboradorPuestoRepository.findByColaboradorIdOrderByFechaInicioDescIdDesc(colaboradorId);
     }
 
     @Override
     public List<ColaboradorPuesto> obtenerPorEstado(String estado) {
-        return colaboradorPuestoRepository.findByEstadoPuesto(estado);
+        return colaboradorPuestoRepository.findByEstadoPuestoOrderByFechaInicioDescIdDesc(estado);
     }
 
     @Override

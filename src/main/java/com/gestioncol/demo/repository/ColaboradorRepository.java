@@ -14,4 +14,7 @@ public interface ColaboradorRepository extends JpaRepository<Colaborador, Long> 
     Optional<Colaborador> findByDni(String dni);
 
     List<Colaborador> findByEstado(String estado);
+
+    // Listar todos excepto los eliminados
+    List<Colaborador> findByEstadoNot(String estado);
 }
