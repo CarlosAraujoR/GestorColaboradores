@@ -1,5 +1,6 @@
 package com.gestioncol.demo.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -37,22 +38,26 @@ public class ColaboradorPuesto {
     private String estadoPuesto; // "Activo", "Cesado"
 
     // Relación con Colaborador
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "colaborador_id")
+    @JsonIgnoreProperties({ "historialPuestos", "puesto", "sede", "hibernateLazyInitializer", "handler" })
     private Colaborador colaborador;
 
     // Relación con Puesto
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "puesto_id")
+    @JsonIgnoreProperties({ "historialColaboradores", "hibernateLazyInitializer", "handler" })
     private Puesto puesto;
 
     // Relación con Área
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "area_id")
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     private Area area;
 
     // Relación con Modalidad
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "modalidad_id")
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     private Modalidad modalidad;
 }

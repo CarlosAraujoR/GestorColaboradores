@@ -1,9 +1,12 @@
 package com.gestioncol.demo.services.imp;
 
 import com.gestioncol.demo.model.Colaborador;
+import com.gestioncol.demo.model.ColaboradorPuesto;
+import com.gestioncol.demo.repository.ColaboradorPuestoRepository;
 import com.gestioncol.demo.repository.ColaboradorRepository;
 import com.gestioncol.demo.services.ColaboradorService;
 import org.springframework.stereotype.Service;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,9 +14,12 @@ import java.util.Optional;
 public class ColaboradorServiceImpl implements ColaboradorService {
 
     private final ColaboradorRepository repo;
+    private final ColaboradorPuestoRepository colaboradorPuestoRepository;
 
-    public ColaboradorServiceImpl(ColaboradorRepository repo) {
+    public ColaboradorServiceImpl(ColaboradorRepository repo,
+            ColaboradorPuestoRepository colaboradorPuestoRepository) {
         this.repo = repo;
+        this.colaboradorPuestoRepository = colaboradorPuestoRepository;
     }
 
     @Override
@@ -37,13 +43,67 @@ public class ColaboradorServiceImpl implements ColaboradorService {
             throw new IllegalArgumentException("DNI ya registrado");
         }
         c.setEstado("Activo"); // Por defecto activo
-        return repo.save(c);
+
+        // Guardar el colaborador primero
+        Colaborador colaboradorGuardado = repo.save(c);
+
+        // Crear automáticamente el primer registro en el historial
+        if (colaboradorGuardado.getPuesto() != null) {
+            ColaboradorPuesto historial = new ColaboradorPuesto();
+            historial.setColaborador(colaboradorGuardado);
+            historial.setPuesto(colaboradorGuardado.getPuesto());
+            historial.setArea(colaboradorGuardado.getPuesto().getArea());
+            historial.setFechaInicio(colaboradorGuardado.getFechaIngreso());
+            historial.setFechaFin(null); // Puesto actual, sin fecha fin
+            historial.setEstadoPuesto("Activo");
+            historial.setSalario(0.0); // Salario por defecto, se puede actualizar después
+            historial.setResponsabilidades("Responsabilidades iniciales del puesto");
+            historial.setModalidad(null); // Se puede asignar después
+
+            colaboradorPuestoRepository.save(historial);
+        }
+
+        return colaboradorGuardado;
     }
 
     @Override
     public Colaborador actualizar(Long id, Colaborador c) {
         return repo.findById(id)
                 .map(existente -> {
+                    // Verificar si cambió el puesto
+                    boolean cambioDepuesto = existente.getPuesto() != null &&
+                            c.getPuesto() != null &&
+                            !existente.getPuesto().getId().equals(c.getPuesto().getId());
+
+                    if (cambioDepuesto) {
+                        // Cerrar el registro actual en el historial
+                        List<ColaboradorPuesto> historialActual = colaboradorPuestoRepository
+                                .findByColaboradorIdOrderByFechaInicioDesc(id);
+
+                        if (!historialActual.isEmpty()) {
+                            ColaboradorPuesto ultimoRegistro = historialActual.get(0);
+                            if (ultimoRegistro.getFechaFin() == null) {
+                                ultimoRegistro.setFechaFin(LocalDate.now());
+                                ultimoRegistro.setEstadoPuesto("Cesado");
+                                colaboradorPuestoRepository.save(ultimoRegistro);
+                            }
+                        }
+
+                        // Crear nuevo registro en el historial
+                        ColaboradorPuesto nuevoHistorial = new ColaboradorPuesto();
+                        nuevoHistorial.setColaborador(existente);
+                        nuevoHistorial.setPuesto(c.getPuesto());
+                        nuevoHistorial.setArea(c.getPuesto().getArea());
+                        nuevoHistorial.setFechaInicio(LocalDate.now());
+                        nuevoHistorial.setFechaFin(null);
+                        nuevoHistorial.setEstadoPuesto("Activo");
+                        nuevoHistorial.setSalario(0.0);
+                        nuevoHistorial.setResponsabilidades("Nuevo puesto asignado");
+                        nuevoHistorial.setModalidad(null);
+
+                        colaboradorPuestoRepository.save(nuevoHistorial);
+                    }
+
                     existente.setNombre(c.getNombre());
                     existente.setApellido(c.getApellido());
                     existente.setTelefono(c.getTelefono());
